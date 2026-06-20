@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import CryptoList from '../components/CryptoList.astro';
 import CryptoSelector from '../components/CryptoSelector.vue';
+import LiveCryptoPrices from '../components/LiveCryptoPrices.svelte';
 import { fetchTopCryptos } from '../lib/coingecko';
 
 const cryptos = await fetchTopCryptos(15);
@@ -31,6 +32,10 @@ const cryptoOptions = cryptos.map(({ id, name, symbol, image }) => ({
 						El océano estático pre-renderiza la lista al compilar. La isla Vue se
 						activa de inmediato con <code class="text-mx-green">client:load</code>.
 					</p>
+				</div>
+
+				<div class="mt-10">
+					<LiveCryptoPrices client:visible initialCryptos={cryptoOptions} />
 				</div>
 
 				<div class="mt-10">
