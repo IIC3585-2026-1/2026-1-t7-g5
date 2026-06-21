@@ -25,6 +25,8 @@ Se consumen dos endpoints:
 
 Se compararon distintas APIs, considerando facilidad de integración, datos disponibles y documentación. Su API sin clave aplica límites variables por IP, el polling puede recibir temporalmente error `429`. La aplicación muestra el error y vuelve a intentar en el siguiente ciclo.
 
+Como respaldo ante un `429` durante la demo, el video [`API 200.mp4`](./API%20200.mp4) muestra el polling funcionando con respuestas exitosas.
+
 ## Archivos principales
 
 | Archivo | Responsabilidad |
