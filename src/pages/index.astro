@@ -35,11 +35,14 @@ const cryptoOptions = cryptos.map(({ id, name, symbol, image }) => ({
 				</div>
 
 				<div class="mt-10">
-					<LiveCryptoPrices client:visible initialCryptos={cryptoOptions} />
+					<CryptoList />
 				</div>
 
 				<div class="mt-10">
-					<CryptoList />
+					<LiveCryptoPrices
+						client:visible={{ rootMargin: '0px' }}
+						initialCryptos={cryptoOptions}
+					/>
 				</div>
 			</div>
 		</div>

@@ -17,6 +17,7 @@
 
 	const PRICE_URL = 'https://api.coingecko.com/api/v3/simple/price';
 	const POLLING_INTERVAL_MS = 5_000;
+	const CHANGE_SCALE_LIMIT = 10;
 
 	let { initialCryptos }: Props = $props();
 	let eventSelection = $state<CryptoSelectionItem[] | undefined>();
@@ -41,6 +42,11 @@
 	function formatChange(change: number | undefined) {
 		if (change === undefined) return 'Sin datos de 24 h';
 		return `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
+	}
+
+	function changeBarWidth(change: number) {
+		const normalizedChange = Math.min(Math.abs(change), CHANGE_SCALE_LIMIT);
+		return `${(normalizedChange / CHANGE_SCALE_LIMIT) * 50}%`;
 	}
 
 	async function updatePrices() {
@@ -137,6 +143,7 @@
 	{#if selectedCryptos.length > 0}
 		<ul class="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
 			{#each selectedCryptos as crypto (crypto.id)}
+				{@const change = prices[crypto.id]?.usd_24h_change}
 				<li class="rounded-lg border border-border bg-surface p-4">
 					<div class="flex items-center gap-3">
 						<img src={crypto.image} alt="Logo de {crypto.name}" width="40" height="40" class="h-10 w-10 rounded-full" />
@@ -147,13 +154,45 @@
 					</div>
 
 					<p class="mt-4 text-2xl font-bold tabular-nums text-white">{formatPrice(prices[crypto.id]?.usd)}</p>
-					<p
-						class:text-mx-green={(prices[crypto.id]?.usd_24h_change ?? 0) >= 0}
-						class:text-ca-red={(prices[crypto.id]?.usd_24h_change ?? 0) < 0}
-						class="mt-1 text-sm font-medium tabular-nums"
-					>
-						{formatChange(prices[crypto.id]?.usd_24h_change)}
-					</p>
+
+					<div class="mt-4 border-t border-border pt-3">
+						<div class="flex items-center justify-between gap-3 text-xs">
+							<span class="font-medium uppercase tracking-wider text-slate-500">Variación 24 h</span>
+							<span
+								class:text-mx-green={change !== undefined && change >= 0}
+								class:text-ca-red={change !== undefined && change < 0}
+								class:text-slate-400={change === undefined}
+								class="font-semibold tabular-nums"
+							>
+								{formatChange(change)}
+							</span>
+						</div>
+
+						{#if change !== undefined}
+							<div class="mt-3">
+								<div
+									class="relative h-3 overflow-hidden rounded-full bg-slate-800"
+									role="img"
+									aria-label={`Variación de ${crypto.name}: ${formatChange(change)} durante las últimas 24 horas`}
+								>
+									<span class="absolute left-1/2 top-0 h-full w-px bg-slate-500" aria-hidden="true"></span>
+									<span
+										class={`absolute top-0 h-full transition-[width] duration-500 ${
+											change >= 0 ? 'left-1/2 bg-mx-green' : 'right-1/2 bg-ca-red'
+										}`}
+										style:width={changeBarWidth(change)}
+									></span>
+								</div>
+								<div class="mt-1 flex justify-between text-[0.65rem] tabular-nums text-slate-600" aria-hidden="true">
+									<span>−10%</span>
+									<span>0%</span>
+									<span>+10%</span>
+								</div>
+							</div>
+						{:else}
+							<div class="mt-3 h-3 rounded-full bg-slate-800" aria-hidden="true"></div>
+						{/if}
+					</div>
 				</li>
 			{/each}
 		</ul>
