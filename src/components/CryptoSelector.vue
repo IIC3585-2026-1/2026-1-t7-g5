@@ -79,9 +79,6 @@ function clearSelection() {
 				<h2 id="crypto-selector-heading" class="text-xl font-bold text-white">
 					Monitorear criptomonedas
 				</h2>
-				<p class="mt-1 text-sm text-slate-400">
-					Elige qué activos quieres seguir. La selección se actualiza al instante.
-				</p>
 			</div>
 			<p class="text-sm font-medium tabular-nums text-mx-green">
 				{{ selectedIds.length }} seleccionada(s)

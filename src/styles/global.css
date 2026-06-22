@@ -3,7 +3,7 @@
 @theme {
 	--font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
 
-	/* Paleta Mundial 2026 — anfitriones MX · US · CA */
+	/* Paleta principal del dashboard */
 	--color-mx-green: #006847;
 	--color-us-blue: #002868;
 	--color-ca-red: #d80621;
